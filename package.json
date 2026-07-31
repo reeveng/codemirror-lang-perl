@@ -1,14 +1,14 @@
 {
-    "name": "codemirror-lang-perl",
-    "version": "0.1.8",
-    "description": "Perl language support for CodeMirror",
-    "author": "Glenn Rice <grice1@missouriwestern.edu>",
+    "name": "@codincod/codemirror-lang-perl",
+    "version": "0.1.0",
+    "description": "Perl language support for the CodeMirror code editor",
+    "author": "CodinCod <hello@codincod.com>",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/drgrice1/codemirror-lang-perl.git"
+        "url": "git+https://codeberg.org/reeven/codemirror-lang-perl.git"
     },
-    "homepage": "https://github.com/drgrice1/codemirror-lang-perl",
+    "homepage": "https://codincod.com/",
     "scripts": {
         "format": "prettier --write .",
         "format:check": "prettier --check .",
@@ -17,7 +17,9 @@
         "generate-terms": "node generate-terms.js",
         "build": "rollup -c",
         "watch": "rollup -cw",
-        "test": "mocha"
+        "test": "mocha",
+        "prepare": "npm run build",
+        "corpus": "npm run build && node test/corpus.ts"
     },
     "type": "module",
     "main": "dist/index.cjs",
@@ -56,5 +58,20 @@
         "diff": "^8.0.3",
         "serialize-javascript": "^7.0.2",
         "glob": "^13.0.6"
-    }
+    },
+    "keywords": [
+        "editor",
+        "code",
+        "perl",
+        "codemirror",
+        "lezer"
+    ],
+    "contributors": [
+        "Glenn Rice <grice1@missouriwestern.edu>"
+    ],
+    "files": [
+        "dist",
+        "src",
+        "CHANGELOG.md"
+    ]
 }
