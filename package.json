@@ -1,6 +1,6 @@
 {
     "name": "@codincod/codemirror-lang-perl",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Perl language support for the CodeMirror code editor",
     "author": "CodinCod <hello@codincod.com>",
     "license": "MIT",
