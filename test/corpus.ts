@@ -51,7 +51,7 @@ const started = Date.now();
 for (const file of files) {
     // A byte order mark is a fact about the file rather than about the code,
     // and an editor has dropped it long before a parser sees the text.
-    const source = readFileSync(file, 'utf8').replace(/^﻿/, '');
+    const source = readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
     totalBytes += source.length;
     const tree = perlLanguage.parser.parse(source);
     let errors = 0,
@@ -93,17 +93,20 @@ const elapsed = (Date.now() - started) / 1000;
 // with forty has usually gone wrong at the top and stayed wrong.
 failures.sort((a, b) => a.errors - b.errors);
 for (const f of failures.slice(0, Number(process.env.SHOW ?? 25))) {
-    console.log(`${f.file}:${f.line}  (${f.errors} error${f.errors == 1 ? '' : 's'})`);
+    console.log(`${f.file}:${f.line.toString()}  (${f.errors.toString()} error${f.errors == 1 ? '' : 's'})`);
     console.log(`    ${f.text}`);
 }
 
 console.log();
 for (const [name, g] of [...groups].sort((a, b) => b[1].files - a[1].files)) {
+    const percent = ((g.clean / g.files) * 100).toFixed(2);
     console.log(
-        `  ${name.padEnd(20)} ${String(g.clean).padStart(5)} / ${String(g.files).padEnd(5)} clean  ${((g.clean / g.files) * 100).toFixed(2)}%`
+        `  ${name.padEnd(20)} ${String(g.clean).padStart(5)} / ${String(g.files).padEnd(5)} clean  ${percent}%`
     );
 }
 
 console.log();
-console.log(`  ${files.length} files, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB in ${elapsed.toFixed(1)}s`);
-console.log(`  ${clean} clean (${((clean / files.length) * 100).toFixed(2)}%), ${totalErrors} error nodes`);
+console.log(`  ${String(files.length)} files, ${(totalBytes / 1024 / 1024).toFixed(2)} MiB in ${elapsed.toFixed(1)}s`);
+console.log(
+    `  ${String(clean)} clean (${((clean / files.length) * 100).toFixed(2)}%), ${String(totalErrors)} error nodes`
+);
